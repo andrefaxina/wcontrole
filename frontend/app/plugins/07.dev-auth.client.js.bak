@@ -1,0 +1,25 @@
+export default defineNuxtPlugin((nuxtApp) => {
+  const config = useRuntimeConfig()
+
+  if (import.meta.dev && config.public.DEV_BYPASS_AUTH === 'true') {
+    const authStore = useAuthStore()
+
+    const devToken = 'dev-token-bypass'
+    const devUser = {
+      id: 1,
+      nome: 'Dev User',
+      login: 'dev',
+      email: 'dev@localhost'
+    }
+
+    authStore.token = devToken
+    authStore.user = devUser
+
+    try {
+      localStorage.setItem('token', JSON.stringify(devToken))
+      localStorage.setItem('user', JSON.stringify(devUser))
+    } catch {
+      /* storage unavailable */
+    }
+  }
+})

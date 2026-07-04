@@ -1,0 +1,29 @@
+{
+  "name": "wcontrole-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "latest",
+    "@primeuix/themes": "latest",
+    "@primevue/nuxt-module": "latest",
+    "axios": "latest",
+    "crypto-js": "latest",
+    "debounce": "latest",
+    "maska": "latest",
+    "moment": "latest",
+    "nuxt": "latest",
+    "pinia": "latest",
+    "primeicons": "latest",
+    "primevue": "latest",
+    "sass": "latest",
+    "vue": "latest",
+    "vue-router": "latest"
+  }
+}

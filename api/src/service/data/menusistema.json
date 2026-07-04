@@ -1,0 +1,85 @@
+{
+  "_doc": [
+    "Controle de acesso FIXO do wControle — substitui as tabelas menusistema + rota do",
+    "sistema modelo (poper). É a fonte única do menu e das rotas deste sistema.",
+    "",
+    "Cada item do 'menu':",
+    "  tipo 'M' = módulo/submenu (container): tem 'icone', 'descricao', 'ordem' e 'itens'.",
+    "  tipo 'O' = opção (página navegável): tem 'rota', 'descricao', 'ordem' (e 'icone' opcional).",
+    "Campos:",
+    "  rota          -> vira a rota do Nuxt (/rota) e a permissão id = md5(rota).",
+    "  descricao     -> título exibido no menu e no <title> da página.",
+    "  ordem         -> ordenação entre irmãos (menor primeiro).",
+    "  administrador -> true restringe o item a usuários admin (ver NIVEIS_ADMIN no ServiceControleAcesso).",
+    "Módulos que ficam sem nenhum item liberado não são exibidos.",
+    "'rotas' (lista no fim) = rotas liberadas que NÃO aparecem no menu (ex.: telas de detalhe).",
+    "Para adicionar uma página nova: crie a página em frontend/app/pages/<rota> e adicione um item 'O' aqui."
+  ],
+  "menu": [
+    {
+      "id": "cadastros",
+      "tipo": "M",
+      "icone": "far fa-box",
+      "descricao": "Cadastros",
+      "ordem": 1,
+      "itens": [
+        { "id": "cadastro-setores", "tipo": "O", "rota": "setores", "descricao": "Setores", "ordem": 1 },
+        { "id": "cadastro-tempos-produto", "tipo": "O", "rota": "tempos", "descricao": "Tempos dos Produtos", "ordem": 2 },
+        { "id": "cadastro-capacidade-produtiva", "tipo": "O", "rota": "capacidade", "descricao": "Capacidade Produtiva", "ordem": 3 }
+      ]
+    },
+    {
+      "id": "planejamento",
+      "tipo": "M",
+      "icone": "far fa-clipboard-list",
+      "descricao": "Planejamento",
+      "ordem": 2,
+      "itens": [
+        { "id": "planejamento-lote", "tipo": "O", "rota": "lote", "descricao": "Lote de Produção", "ordem": 1 },
+        { "id": "planejamento-ordens", "tipo": "O", "rota": "ordens", "descricao": "Ordens de Produção", "ordem": 2 }
+      ]
+    },
+    {
+      "id": "estoque",
+      "tipo": "M",
+      "icone": "far fa-warehouse-alt",
+      "descricao": "Estoque",
+      "ordem": 3,
+      "itens": [
+        { "id": "estoque-entrada", "tipo": "O", "rota": "entrada", "descricao": "Entrada de Estoque", "ordem": 1 },
+        {
+          "id": "estoque-lote-fichas",
+          "tipo": "M",
+          "icone": "far fa-folder",
+          "descricao": "Lote de Fichas",
+          "ordem": 2,
+          "itens": [
+            { "id": "estoque-lote-baixa-mp", "tipo": "O", "rota": "baixa-materias-primas", "descricao": "Baixa de Matérias-Primas", "ordem": 1 },
+            { "id": "estoque-lote-devolucao-mp", "tipo": "O", "rota": "devolucao-materias-primas", "descricao": "Devolução de Matérias-Primas", "ordem": 2 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expedicao",
+      "tipo": "M",
+      "icone": "far fa-truck-loading",
+      "descricao": "Expedição",
+      "ordem": 4,
+      "itens": [
+        { "id": "expedicao-romaneios", "tipo": "O", "rota": "expedicao-romaneios", "descricao": "Romaneios", "ordem": 1 }
+      ]
+    },
+    {
+      "id": "utilitarios",
+      "tipo": "M",
+      "icone": "far fa-tools",
+      "descricao": "Utilitários",
+      "ordem": 5,
+      "itens": [
+        { "id": "utilitarios-importacao", "tipo": "O", "rota": "utilitarios-importacao", "descricao": "Importação", "ordem": 1 }
+      ]
+    }
+  ],
+  "rotas": []
+}

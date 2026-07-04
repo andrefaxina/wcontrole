@@ -1,0 +1,8 @@
+export default defineNuxtPlugin((nuxtApp) => {
+  const router = nuxtApp.$router
+  const routerControlStore = useRouterControlStore()
+
+  router.afterEach((to) => {
+    routerControlStore.routeName = to.name || to.path
+  })
+})

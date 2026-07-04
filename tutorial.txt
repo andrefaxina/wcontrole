@@ -1,0 +1,64 @@
+pasta raiz
+docker compose up --build
+
+
+Para mudanças no .env, não basta reiniciar — docker compose restart reusa o container existente e mantém as variáveis antigas congeladas. Você precisa recriar o container:
+
+docker compose up -d --force-recreate apache-php
+
+--force-recreate → destrói e recria o container, relendo os valores do .env
+-d → roda em segundo plano (sem prender o terminal)
+apache-php → só o serviço da API (que usa as credenciais do banco); omita o nome para recriar tudo
+
+
+
+
+
+listar container
+docker ps -a
+
+
+exlcuir container
+docker stop wControle-API
+docker rm wControle-API
+
+docker stop wControle-Frontend
+docker rm wControle-Frontend
+
+
+
+
+
+INSTALANDO O VUE3
+para instalar o vue3 precisamos do node mais atual do que o do Poper
+va no prompt e digite: node -v para saber a versão atual, guarde essa informação
+
+nvm install 24.16.0
+
+para mudar a versão: nvm use 24.16.0 (é a que eu tenho, pode ser outra, mais atual)
+ai siga a instalação do vue 3
+na pasta frontend
+npm create vite@latest . -- --template vue
+
+
+VAIR PERGUNTAR ALGUMAS COISAS, RESPONDE ASSIM:
+Ok to proceed? → y
+Select a framework → Vue
+Select a variant → JavaScript
+ignore files and continue
+
+
+SE DER ERRO DE PERMISSAO
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+
+
+CRIANDO O CONTAINER
+Abra o docker desktop
+Se der erro em que o WSL não esta instalado, abra o powershell e digite: "wsl --install"
+
+
+
+
+acabou, volte o node para a versão Poper
+nvm use 16.20.1
+

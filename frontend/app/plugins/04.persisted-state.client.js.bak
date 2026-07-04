@@ -1,0 +1,36 @@
+export default defineNuxtPlugin((nuxtApp) => {
+  const appStore = useAppStore()
+  const errorStore = useErrorStore()
+
+  if (process.client) {
+    restoreStores()
+    appStore.nuxtReady = true
+
+    window.addEventListener('beforeunload', () => {
+      const state = {
+        error: {
+          listMessage: errorStore.listMessage?.slice(0, 50) || []
+        }
+      }
+      try {
+        localStorage.setItem('persistedState', JSON.stringify(state))
+      } catch {
+        /* quota exceeded */
+      }
+    })
+  }
+
+  function restoreStores() {
+    try {
+      const raw = localStorage.getItem('persistedState')
+      if (!raw) return
+      const state = JSON.parse(raw)
+
+      if (state.error?.listMessage) {
+        errorStore.listMessage = state.error.listMessage
+      }
+    } catch {
+      /* corrupted state */
+    }
+  }
+})

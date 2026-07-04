@@ -1,0 +1,4 @@
+# Logs diários de exception (gerados em runtime). A pasta é versionada; o
+# conteúdo, não. Fica fora do webroot (/var/www/logs) de propósito.
+*
+!.gitignore

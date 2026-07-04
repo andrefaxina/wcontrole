@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Bloqueia acesso direto a arquivos sensíveis (composer, env, locks, docs)
+<FilesMatch "(^\.env|composer\.(json|lock)|\.md|\.htaccess)$">
+    Require all denied
+</FilesMatch>
+
+# Roteia todas as requisições (exceto arquivos/dirs reais) para o index.php (Slim 4)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

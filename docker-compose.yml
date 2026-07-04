@@ -1,0 +1,57 @@
+# services: # Define os containers que vão rodar. Cada item abaixo é um container separado.
+services:
+  frontend:
+    container_name: wControle-Frontend
+    # build: context / dockerfile # Diz ao Docker onde está o Dockerfile de cada serviço — ele vai usar isso para montar a imagem.
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    # ports: # Mapeia a porta do container para a sua máquina Windows no formato "sua_maquina:container". O Nuxt dev server roda na porta 3000.
+    ports:
+      - "5174:3000"
+    # volumes: # Espelha as pastas do seu Windows dentro do container em tempo real. Isso é essencial para desenvolvimento — qualquer alteração que você fizer no VSCode aparece imediatamente dentro do container sem precisar rebuildar.
+    volumes:
+      - ./frontend:/app
+      # O - /app/node_modules no frontend é um truque importante — ele evita que a pasta node_modules do container seja sobrescrita pela do Windows.
+      - /app/node_modules    
+    # environment: # Define variáveis de ambiente dentro do container. Os valores com ${} vêm do arquivo .env que vamos criar agora.
+    environment:
+      - NODE_ENV=development
+      # HMR/file-watching dentro de volumes montados no Windows precisa de polling
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+      # URLs do backend lidas pelo runtimeConfig do Nuxt (nuxt.config lê process.env.*).
+      # Ajuste por ambiente; aqui apontamos para o backend poper por padrão.
+      - BASE_URL=${FRONT_BASE_URL:-http://192.168.0.1/poper/}
+      - REPORT_URL=${FRONT_REPORT_URL:-http://192.168.0.1/reports/reports/}
+      - SERVICE_URL=${FRONT_SERVICE_URL:-http://192.168.0.1/service/}
+      - PRINTER_URL=${FRONT_PRINTER_URL:-http://192.168.0.1:30800}
+      - PRINTER_MIN_VERSION=${FRONT_PRINTER_MIN_VERSION:-1}
+      - TIMEOUT=${FRONT_TIMEOUT:-300000}
+
+  apache-php:
+    container_name: wControle-API
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    ports:
+      - "8085:80"
+    volumes:
+      - ./api/src:/var/www/html
+      # Logs de exception FORA do webroot (não servidos pelo Apache) e
+      # persistidos no host para leitura e para sobreviver a recreate.
+      - ./api/logs:/var/www/logs
+    environment:
+      # host.docker.internal # É o endereço especial que o container usa para acessar sua máquina local — assim o PHP consegue conectar no seu MariaDB local.
+      # DB_HOST/DB_PORT vêm do .env com default. Como cada estação pode ter o MySQL
+      # em porta diferente, defina DB_PORT no seu .env (gitignored); sem isso, cai no 3306.
+      # Mantenha DB_HOST=host.docker.internal dentro do Docker (alcança o banco da máquina host).
+      - DB_HOST=${DB_HOST:-host.docker.internal}
+      - DB_PORT=${DB_PORT:-3306}
+      - DB_DATABASE=${DB_DATABASE}
+      - DB_USERNAME=${DB_USERNAME}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+      # Detalhes de erro na resposta HTTP — vem do .env. Se ausente, fica false (prod-safe).
+      - APP_DEBUG=${APP_DEBUG:-false}
+

@@ -1,0 +1,9 @@
+{
+  "name": "wcontrole-frontend",
+  "ignore": [
+    ".nuxt",
+    "node_modules",
+    "dist",
+    ".output"
+  ]
+}
